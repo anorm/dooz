@@ -1,0 +1,11 @@
+type: string
+description: |
+  Who wrote the comment: the name from the `dooz_author` cookie of the
+  request that created it. A placeholder until Dooz has users.
+minLength: 1
+maxLength: 100
+# Not only whitespace. U+0085 and U+FEFF are named because regex engines
+# disagree on whether \s includes them.
+pattern: '[^\s\u0085﻿]'
+examples:
+  - Ada

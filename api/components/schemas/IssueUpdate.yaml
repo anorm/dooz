@@ -1,0 +1,21 @@
+type: object
+description: |
+  Changes to an issue. Omitted properties are left unchanged. A new `stage`
+  must be reachable through a transition from the current stage. In
+  `fields`, only the fields listed are changed, and null removes a value
+  unless the field is required.
+properties:
+  title:
+    $ref: ./IssueTitle.yaml
+  description:
+    type: string
+    description: |
+      Markdown (CommonMark). Images and videos are links to uploaded
+      blobs, e.g. `![Screenshot](/blobs/….png)`.
+  stage:
+    $ref: ./StageId.yaml
+    description: The id of the stage to move the issue to.
+  fields:
+    $ref: ./CustomFieldValues.yaml
+additionalProperties: false
+minProperties: 1

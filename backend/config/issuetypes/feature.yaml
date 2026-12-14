@@ -1,0 +1,7 @@
+name: Feature
+description: New functionality, or a change to how something works.
+workflow: agentic
+fields:
+  foo:
+    name: The foo  # if name not provided, capitalize id
+    type: str      # if not provided, use str. For now, the only types are str and int

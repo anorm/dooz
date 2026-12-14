@@ -1,0 +1,17 @@
+type: object
+description: A workflow without its stages and transitions.
+required:
+  - id
+  - name
+  - description
+properties:
+  id:
+    $ref: ./WorkflowId.yaml
+  name:
+    type: string
+    description: Human-readable name.
+    examples:
+      - Software development
+  description:
+    type: string
+    description: Free text.

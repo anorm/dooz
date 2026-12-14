@@ -1,0 +1,31 @@
+type: object
+description: |
+  The content of an issue type file. The workflow must exist.
+required:
+  - name
+  - workflow
+properties:
+  name:
+    type: string
+    description: Human-readable name.
+    minLength: 1
+    maxLength: 200
+    examples:
+      - Bug
+  description:
+    type: string
+    description: Free text.
+    default: ''
+  workflow:
+    $ref: ./WorkflowId.yaml
+    description: The id of the workflow that issues of this type follow.
+  fields:
+    type: object
+    description: |
+      The custom fields that issues of this type have, keyed by field id, in
+      the order they are shown.
+    default: {}
+    propertyNames:
+      $ref: ./CustomFieldId.yaml
+    additionalProperties:
+      $ref: ./CustomFieldDefinition.yaml

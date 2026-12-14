@@ -1,0 +1,7 @@
+type: string
+description: |
+  Identifies an issue: the project key and the issue's number in the
+  project, e.g. `DOOZ-42`. Unique and immutable.
+pattern: ^[A-Z][A-Z0-9]{1,9}-[1-9][0-9]{0,9}$
+examples:
+  - DOOZ-42

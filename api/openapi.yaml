@@ -1,0 +1,80 @@
+openapi: 3.1.0
+info:
+  title: Dooz API
+  version: 0.1.0
+  description: |
+    REST API for the Dooz backend.
+
+    All clients, including Doozers, use this API. It contains no
+    agent-specific concepts.
+servers:
+  - url: http://localhost:8080
+    description: Local development
+tags:
+  - name: Projects
+    description: |
+      A project is a software project whose code lives in a single git
+      repository. All users can see all projects.
+  - name: Issues
+    description: |
+      An issue is a unit of work in a project, identified by a key such as
+      DOOZ-42. Its type decides its workflow and custom fields, and it moves
+      between the stages of that workflow along its transitions.
+  - name: Comments
+    description: |
+      A comment is a message on an issue, in Markdown. Comments are how
+      people and Doozers talk about an issue.
+  - name: Issue types
+    description: |
+      An issue type, such as Bug or Feature, classifies issues and decides
+      the workflow they follow. Issue types are global and read-only: they
+      are defined in YAML or JSON files on the server, one issue type per
+      file, and the file name is the issue type id.
+  - name: Blobs
+    description: |
+      Uploaded images and videos, for use in Markdown text such as an
+      issue's description. Upload a file, then put the returned URL in the
+      text.
+  - name: Workflows
+    description: |
+      A workflow describes the stages an issue goes through and the
+      transitions allowed between them. Workflows are global and read-only:
+      they are defined in YAML or JSON files on the server, one workflow per
+      file, and the file name is the workflow id.
+paths:
+  /projects:
+    $ref: paths/projects.yaml
+  /projects/{projectKey}:
+    $ref: paths/projects_{projectKey}.yaml
+  /projects/{projectKey}/issues:
+    $ref: paths/projects_{projectKey}_issues.yaml
+  /issues/{issueKey}:
+    $ref: paths/issues_{issueKey}.yaml
+  /issues/{issueKey}/comments:
+    $ref: paths/issues_{issueKey}_comments.yaml
+  /comments/{commentId}:
+    $ref: paths/comments_{commentId}.yaml
+  /issuetypes:
+    $ref: paths/issuetypes.yaml
+  /issuetypes/{issueTypeId}:
+    $ref: paths/issuetypes_{issueTypeId}.yaml
+  /workflows:
+    $ref: paths/workflows.yaml
+  /workflows/{workflowId}:
+    $ref: paths/workflows_{workflowId}.yaml
+  /blobs:
+    $ref: paths/blobs.yaml
+  /blobs/{blobName}:
+    $ref: paths/blobs_{blobName}.yaml
+components:
+  securitySchemes:
+    AuthorCookie:
+      type: apiKey
+      in: cookie
+      name: dooz_author
+      description: |
+        Who is making the request: a name, percent-encoded (e.g. `%C3%85se` for
+        Åse), 1–100 characters and not only whitespace. It is shown as the
+        author of the comments written with it. A placeholder until Dooz has
+        users: real authentication will replace this scheme, and requests and
+        responses stay the same.

@@ -1,0 +1,5 @@
+description: The request conflicts with the current state, e.g. the project key is already in use.
+content:
+  application/problem+json:
+    schema:
+      $ref: ../schemas/Problem.yaml

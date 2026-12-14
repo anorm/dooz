@@ -1,0 +1,8 @@
+extends:
+  - recommended
+rules:
+  # Authentication is not designed yet.
+  security-defined: off
+  # Local development only for now.
+  no-server-example.com: off
+  info-license: off

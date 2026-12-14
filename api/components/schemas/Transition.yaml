@@ -1,0 +1,10 @@
+type: object
+description: An allowed move from one stage to another in the same workflow.
+required:
+  - from
+  - to
+properties:
+  from:
+    $ref: ./StageId.yaml
+  to:
+    $ref: ./StageId.yaml

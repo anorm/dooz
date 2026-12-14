@@ -1,0 +1,44 @@
+parameters:
+  - $ref: ../components/parameters/ProjectKey.yaml
+get:
+  tags:
+    - Projects
+  summary: Get a project
+  operationId: getProject
+  responses:
+    '200':
+      description: The project.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Project.yaml
+    '404':
+      $ref: ../components/responses/NotFound.yaml
+patch:
+  tags:
+    - Projects
+  summary: Update a project
+  description: |
+    Partially updates a project. Only the fields present in the request
+    body are changed. The key cannot be changed, since it is the prefix of
+    all issue keys in the project.
+  operationId: updateProject
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/ProjectUpdate.yaml
+  responses:
+    '200':
+      description: The updated project.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Project.yaml
+    '400':
+      $ref: ../components/responses/BadRequest.yaml
+    '404':
+      $ref: ../components/responses/NotFound.yaml
+    '422':
+      $ref: ../components/responses/ValidationError.yaml

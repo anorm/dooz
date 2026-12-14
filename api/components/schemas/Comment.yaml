@@ -1,0 +1,33 @@
+type: object
+description: A message on an issue.
+required:
+  - id
+  - issue
+  - author
+  - body
+  - createdAt
+  - updatedAt
+properties:
+  id:
+    type: integer
+    description: Unique id of the comment.
+    minimum: 1
+    examples:
+      - 17
+  issue:
+    $ref: ./IssueKey.yaml
+    description: The key of the issue the comment is on.
+  author:
+    $ref: ./CommentAuthor.yaml
+  body:
+    $ref: ./CommentBody.yaml
+  createdAt:
+    type: string
+    format: date-time
+    description: When the comment was written, in UTC.
+  updatedAt:
+    type: string
+    format: date-time
+    description: |
+      When the body was last changed, in UTC. Equal to `createdAt` if the
+      comment has not been edited.

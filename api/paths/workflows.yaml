@@ -1,0 +1,14 @@
+get:
+  tags:
+    - Workflows
+  summary: List workflows
+  operationId: listWorkflows
+  responses:
+    '200':
+      description: All workflows, ordered by id.
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: ../components/schemas/WorkflowSummary.yaml

@@ -1,0 +1,11 @@
+{
+  "name": "Simple",
+  "stages": [
+    { "id": "todo", "name": "To do", "category": "todo" },
+    { "id": "done", "name": "Done", "category": "done" }
+  ],
+  "transitions": [
+    { "from": "todo", "to": "done" },
+    { "from": "done", "to": "todo" }
+  ]
+}

@@ -1,0 +1,48 @@
+parameters:
+  - $ref: ../components/parameters/ProjectKey.yaml
+get:
+  tags:
+    - Issues
+  summary: List the issues of a project
+  operationId: listIssues
+  responses:
+    '200':
+      description: All issues of the project, ordered by number.
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: ../components/schemas/Issue.yaml
+    '404':
+      $ref: ../components/responses/NotFound.yaml
+post:
+  tags:
+    - Issues
+  summary: Create an issue
+  operationId: createIssue
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/IssueCreate.yaml
+  responses:
+    '201':
+      description: The issue was created.
+      headers:
+        Location:
+          description: URL of the new issue.
+          schema:
+            type: string
+            format: uri-reference
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Issue.yaml
+    '400':
+      $ref: ../components/responses/BadRequest.yaml
+    '404':
+      $ref: ../components/responses/NotFound.yaml
+    '422':
+      $ref: ../components/responses/ValidationError.yaml

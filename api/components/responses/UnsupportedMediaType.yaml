@@ -1,0 +1,7 @@
+description: |
+  The file is not one of the accepted image or video types: JPEG, PNG, GIF,
+  WebP, SVG, MP4 or WebM.
+content:
+  application/problem+json:
+    schema:
+      $ref: ../schemas/Problem.yaml

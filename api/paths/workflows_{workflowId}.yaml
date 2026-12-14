@@ -1,0 +1,17 @@
+parameters:
+  - $ref: ../components/parameters/WorkflowId.yaml
+get:
+  tags:
+    - Workflows
+  summary: Get a workflow
+  description: The workflow with its stages and transitions.
+  operationId: getWorkflow
+  responses:
+    '200':
+      description: The workflow.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Workflow.yaml
+    '404':
+      $ref: ../components/responses/NotFound.yaml

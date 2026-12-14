@@ -1,0 +1,34 @@
+post:
+  tags:
+    - Blobs
+  summary: Upload an image or video
+  description: |
+    Stores the request body as a file and returns its URL, to be used in
+    Markdown (an issue's description, for instance). The type is
+    determined from the content; the Content-Type header is ignored.
+    Accepted: JPEG, PNG, GIF, WebP, SVG, MP4 and WebM. Uploading the same
+    content again returns the same URL.
+  operationId: uploadBlob
+  requestBody:
+    required: true
+    content:
+      application/octet-stream:
+        schema:
+          type: string
+          contentMediaType: application/octet-stream
+  responses:
+    '201':
+      description: The file is stored.
+      headers:
+        Location:
+          description: The URL of the file, as in the body.
+          schema:
+            type: string
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Blob.yaml
+    '413':
+      $ref: ../components/responses/PayloadTooLarge.yaml
+    '415':
+      $ref: ../components/responses/UnsupportedMediaType.yaml

@@ -1,0 +1,7 @@
+description: |
+  It is not known who is making the request: the `dooz_author` cookie is
+  missing or not a valid name.
+content:
+  application/problem+json:
+    schema:
+      $ref: ../schemas/Problem.yaml

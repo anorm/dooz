@@ -1,0 +1,44 @@
+parameters:
+  - $ref: ../components/parameters/BlobName.yaml
+get:
+  tags:
+    - Blobs
+  summary: Get an uploaded file
+  description: |
+    Serves the file. Files never change, so they can be cached forever.
+    Range requests are supported, for video.
+  operationId: getBlob
+  responses:
+    '200':
+      description: The file.
+      content:
+        image/jpeg:
+          schema:
+            type: string
+            contentMediaType: image/jpeg
+        image/png:
+          schema:
+            type: string
+            contentMediaType: image/png
+        image/gif:
+          schema:
+            type: string
+            contentMediaType: image/gif
+        image/webp:
+          schema:
+            type: string
+            contentMediaType: image/webp
+        image/svg+xml:
+          schema:
+            type: string
+            contentMediaType: image/svg+xml
+        video/mp4:
+          schema:
+            type: string
+            contentMediaType: video/mp4
+        video/webm:
+          schema:
+            type: string
+            contentMediaType: video/webm
+    '404':
+      $ref: ../components/responses/NotFound.yaml

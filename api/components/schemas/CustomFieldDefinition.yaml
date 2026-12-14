@@ -1,0 +1,32 @@
+type: object
+description: A custom field, as written in an issue type file.
+properties:
+  name:
+    type: string
+    description: |
+      Human-readable name. Without it, the name is made from the id:
+      `steps_to_reproduce` → `Steps to reproduce`.
+    minLength: 1
+    maxLength: 100
+    examples:
+      - Steps to reproduce
+  type:
+    $ref: ./CustomFieldType.yaml
+    default: str
+  required:
+    type: boolean
+    description: Whether every issue of the type must have a value for the field.
+    default: false
+  default:
+    description: |
+      The value a new issue gets when none is given. Must match the type.
+      Without it, or with null, a new issue has no value for the field.
+    oneOf:
+      - $ref: ./CustomFieldValue.yaml
+      - type: 'null'
+  hidden:
+    type: boolean
+    description: |
+      Whether the frontend leaves the field out of its issue views. A hidden
+      field is still in the API, and can be read and set through it.
+    default: false

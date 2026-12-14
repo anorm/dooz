@@ -1,0 +1,24 @@
+description: An issue type.
+allOf:
+  - type: object
+    required:
+      - id
+    properties:
+      id:
+        $ref: ./IssueTypeId.yaml
+  - $ref: ./IssueTypeDefinition.yaml
+  # In a response, the optional fields of a definition are always present,
+  # and every custom field has its name, type and required filled in.
+  - type: object
+    required:
+      - description
+      - fields
+    properties:
+      description:
+        type: string
+      fields:
+        type: object
+        propertyNames:
+          $ref: ./CustomFieldId.yaml
+        additionalProperties:
+          $ref: ./CustomField.yaml

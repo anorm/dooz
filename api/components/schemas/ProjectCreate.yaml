@@ -1,0 +1,21 @@
+type: object
+required:
+  - key
+  - name
+properties:
+  key:
+    $ref: ./ProjectKey.yaml
+  name:
+    type: string
+    description: Human-readable name.
+    minLength: 1
+    maxLength: 200
+  description:
+    type: string
+    description: Free text.
+    default: ''
+  repository:
+    $ref: ./Repository.yaml
+    description: URL of the git repository. Optional.
+    default: null
+additionalProperties: false

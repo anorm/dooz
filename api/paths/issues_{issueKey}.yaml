@@ -1,0 +1,62 @@
+parameters:
+  - $ref: ../components/parameters/IssueKey.yaml
+get:
+  tags:
+    - Issues
+  summary: Get an issue
+  operationId: getIssue
+  responses:
+    '200':
+      description: The issue.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Issue.yaml
+    '404':
+      $ref: ../components/responses/NotFound.yaml
+patch:
+  tags:
+    - Issues
+  summary: Update an issue
+  description: |
+    Partially updates an issue, including moving it to another stage. The
+    project and the issue type cannot be changed.
+  operationId: updateIssue
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/IssueUpdate.yaml
+  responses:
+    '200':
+      description: The updated issue.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Issue.yaml
+    '400':
+      $ref: ../components/responses/BadRequest.yaml
+    '404':
+      $ref: ../components/responses/NotFound.yaml
+    '409':
+      description: There is no transition from the issue's current stage to the requested one.
+      content:
+        application/problem+json:
+          schema:
+            $ref: ../components/schemas/Problem.yaml
+    '422':
+      $ref: ../components/responses/ValidationError.yaml
+delete:
+  tags:
+    - Issues
+  summary: Delete an issue
+  description: |
+    Deletes an issue for good. Its number is not reused: the next issue in
+    the project still gets a new number.
+  operationId: deleteIssue
+  responses:
+    '204':
+      description: The issue was deleted.
+    '404':
+      $ref: ../components/responses/NotFound.yaml

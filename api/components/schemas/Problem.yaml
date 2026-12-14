@@ -1,0 +1,22 @@
+type: object
+description: Error details, as described in RFC 9457.
+required:
+  - title
+  - status
+properties:
+  type:
+    type: string
+    format: uri-reference
+    default: about:blank
+  title:
+    type: string
+    description: Short, human-readable summary of the problem type.
+  status:
+    type: integer
+    description: The HTTP status code.
+  detail:
+    type: string
+    description: Human-readable explanation of this occurrence.
+  instance:
+    type: string
+    format: uri-reference

@@ -1,0 +1,5 @@
+# An issue type. The file name, "bug", is the id.
+# It lives in $DOOZ_CONFIG/issuetypes; see docs/docs/issue-types.md.
+name: Bug
+description: Something that doesn't work as it should.
+workflow: software

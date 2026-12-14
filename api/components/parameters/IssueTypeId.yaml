@@ -1,0 +1,6 @@
+name: issueTypeId
+in: path
+required: true
+description: The issue type id.
+schema:
+  $ref: ../schemas/IssueTypeId.yaml

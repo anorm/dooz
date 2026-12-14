@@ -1,0 +1,6 @@
+name: projectKey
+in: path
+required: true
+description: The project key.
+schema:
+  $ref: ../schemas/ProjectKey.yaml

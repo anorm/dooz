@@ -1,0 +1,33 @@
+type: object
+description: A step in a workflow.
+required:
+  - id
+  - name
+  - category
+properties:
+  id:
+    $ref: ./StageId.yaml
+  name:
+    type: string
+    description: Human-readable name.
+    minLength: 1
+    maxLength: 100
+    examples:
+      - In progress
+  category:
+    $ref: ./StageCategory.yaml
+  properties:
+    type: object
+    description: |
+      Extra information about the stage, by property name, for clients
+      such as add-ons. Dooz stores the values and returns them as written,
+      without interpreting them. A value is a string or an integer.
+    default: {}
+    propertyNames:
+      pattern: ^[a-z][a-z0-9_-]{0,63}$
+    additionalProperties:
+      type:
+        - string
+        - integer
+    examples:
+      - prompt: Review the branch, focusing on security.

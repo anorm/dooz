@@ -1,0 +1,25 @@
+site_name: Dooz
+theme:
+  name: material
+  logo: assets/images/doozer.png
+  favicon: assets/images/favicon.png
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    scheme: default
+    primary: custom
+    accent: custom
+plugins:
+  - search
+  # Downloads the Google fonts at build time, so the site hosts them itself.
+  - privacy
+extra_css:
+  - https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap
+  - stylesheets/dooz.css
+markdown_extensions:
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format

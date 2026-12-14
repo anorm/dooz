@@ -1,0 +1,10 @@
+type: object
+description: |
+  A new comment. Its author is whoever makes the request (see the
+  `dooz_author` cookie).
+required:
+  - body
+properties:
+  body:
+    $ref: ./CommentBody.yaml
+additionalProperties: false

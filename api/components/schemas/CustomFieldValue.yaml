@@ -1,0 +1,9 @@
+type:
+  - string
+  - integer
+description: |
+  A value of a custom field: a string for a `str` field, an integer for an
+  `int` field.
+examples:
+  - Open the app and press Save.
+  - 3

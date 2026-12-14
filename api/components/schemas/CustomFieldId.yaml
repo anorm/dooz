@@ -1,0 +1,7 @@
+type: string
+description: |
+  Identifies a custom field within its issue type: the key in the issue
+  type's `fields` map. Starts with a letter.
+pattern: ^[a-z][a-z0-9_-]{0,63}$
+examples:
+  - steps_to_reproduce

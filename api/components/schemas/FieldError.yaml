@@ -1,0 +1,15 @@
+type: object
+description: A single validation error in a request.
+required:
+  - pointer
+  - detail
+properties:
+  pointer:
+    type: string
+    description: JSON Pointer to the invalid part of the request body.
+    examples:
+      - /key
+  detail:
+    type: string
+    examples:
+      - Must match ^[A-Z][A-Z0-9]{1,9}$

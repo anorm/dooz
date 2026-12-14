@@ -1,0 +1,27 @@
+# A workflow for software development. The file name, "software", is the id.
+# It lives in $DOOZ_CONFIG/workflows; see docs/docs/workflows.md for the format.
+name: Software development
+description: From idea to released code, with a review before it is done.
+stages:
+  - id: backlog
+    name: Backlog
+    category: todo
+  - id: in-progress
+    name: In progress
+    category: in_progress
+  - id: in-review
+    name: In review
+    category: in_progress
+    properties:
+      prompt: Review the branch {issue.branch}.
+      max_reviewers: 2
+  - id: done
+    name: Done
+    category: done
+transitions:
+  - { from: backlog, to: in-progress }
+  - { from: in-progress, to: backlog }
+  - { from: in-progress, to: in-review }
+  - { from: in-review, to: in-progress }
+  - { from: in-review, to: done }
+  - { from: done, to: in-progress }

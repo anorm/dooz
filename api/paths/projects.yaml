@@ -1,0 +1,44 @@
+get:
+  tags:
+    - Projects
+  summary: List projects
+  operationId: listProjects
+  responses:
+    '200':
+      description: All projects, ordered by key.
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: ../components/schemas/Project.yaml
+post:
+  tags:
+    - Projects
+  summary: Create a project
+  operationId: createProject
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/ProjectCreate.yaml
+  responses:
+    '201':
+      description: The project was created.
+      headers:
+        Location:
+          description: URL of the new project.
+          schema:
+            type: string
+            format: uri-reference
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Project.yaml
+    '400':
+      $ref: ../components/responses/BadRequest.yaml
+    '409':
+      $ref: ../components/responses/Conflict.yaml
+    '422':
+      $ref: ../components/responses/ValidationError.yaml

@@ -1,0 +1,32 @@
+type: object
+description: An uploaded image or video file.
+required:
+  - url
+  - contentType
+  - size
+properties:
+  url:
+    type: string
+    description: |
+      Where the file is served, as a path relative to the API's base URL.
+      Put it as is in Markdown, e.g. `![Screenshot](/blobs/….png)`. The
+      file name is the SHA-256 of the content, so the same file always
+      gets the same URL.
+    pattern: ^/blobs/[0-9a-f]{64}\.(jpg|png|gif|webp|svg|mp4|webm)$
+    examples:
+      - /blobs/2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae.png
+  contentType:
+    type: string
+    description: The file's media type, determined from its content.
+    enum:
+      - image/jpeg
+      - image/png
+      - image/gif
+      - image/webp
+      - image/svg+xml
+      - video/mp4
+      - video/webm
+  size:
+    type: integer
+    description: Size in bytes.
+    minimum: 1

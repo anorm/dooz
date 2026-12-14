@@ -1,0 +1,31 @@
+type: object
+description: |
+  The content of a workflow file. Stage ids must be unique, and transitions
+  must connect two different stages of the workflow.
+required:
+  - name
+  - stages
+properties:
+  name:
+    type: string
+    description: Human-readable name.
+    minLength: 1
+    maxLength: 200
+    examples:
+      - Software development
+  description:
+    type: string
+    description: Free text.
+    default: ''
+  stages:
+    type: array
+    description: The stages, in the order they are shown, e.g. as board columns.
+    minItems: 1
+    items:
+      $ref: ./Stage.yaml
+  transitions:
+    type: array
+    description: The allowed moves between stages.
+    default: []
+    items:
+      $ref: ./Transition.yaml

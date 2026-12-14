@@ -1,0 +1,5 @@
+type: string
+description: Identifies a stage within its workflow.
+pattern: ^[a-z0-9][a-z0-9_-]{0,63}$
+examples:
+  - in-progress

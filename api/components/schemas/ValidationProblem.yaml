@@ -1,0 +1,9 @@
+allOf:
+  - $ref: ./Problem.yaml
+  - type: object
+    properties:
+      errors:
+        type: array
+        description: The individual validation errors.
+        items:
+          $ref: ./FieldError.yaml

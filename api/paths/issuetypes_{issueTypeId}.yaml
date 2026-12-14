@@ -1,0 +1,16 @@
+parameters:
+  - $ref: ../components/parameters/IssueTypeId.yaml
+get:
+  tags:
+    - Issue types
+  summary: Get an issue type
+  operationId: getIssueType
+  responses:
+    '200':
+      description: The issue type.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/IssueType.yaml
+    '404':
+      $ref: ../components/responses/NotFound.yaml

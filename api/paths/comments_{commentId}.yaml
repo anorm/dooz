@@ -1,0 +1,51 @@
+parameters:
+  - $ref: ../components/parameters/CommentId.yaml
+get:
+  tags:
+    - Comments
+  summary: Get a comment
+  operationId: getComment
+  responses:
+    '200':
+      description: The comment.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Comment.yaml
+    '404':
+      $ref: ../components/responses/NotFound.yaml
+patch:
+  tags:
+    - Comments
+  summary: Edit a comment
+  description: Changes the comment's body. The author can't be changed.
+  operationId: updateComment
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/CommentUpdate.yaml
+  responses:
+    '200':
+      description: The edited comment.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Comment.yaml
+    '400':
+      $ref: ../components/responses/BadRequest.yaml
+    '404':
+      $ref: ../components/responses/NotFound.yaml
+    '422':
+      $ref: ../components/responses/ValidationError.yaml
+delete:
+  tags:
+    - Comments
+  summary: Delete a comment
+  operationId: deleteComment
+  responses:
+    '204':
+      description: The comment was deleted.
+    '404':
+      $ref: ../components/responses/NotFound.yaml

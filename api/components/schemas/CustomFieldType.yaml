@@ -1,0 +1,7 @@
+type: string
+description: |
+  The kind of value a custom field holds: `str` (text) or `int` (a whole
+  number).
+enum:
+  - str
+  - int

@@ -1,0 +1,7 @@
+name: blobName
+in: path
+required: true
+description: The file name from the blob's URL.
+schema:
+  type: string
+  pattern: ^[0-9a-f]{64}\.(jpg|png|gif|webp|svg|mp4|webm)$

@@ -1,0 +1,6 @@
+type: string
+description: Short summary.
+minLength: 1
+maxLength: 500
+examples:
+  - Board columns overflow on small screens

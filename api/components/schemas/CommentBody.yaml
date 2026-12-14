@@ -1,0 +1,11 @@
+type: string
+description: |
+  Markdown (CommonMark). Images and videos are links to uploaded blobs,
+  e.g. `![Screenshot](/blobs/….png)`. Not only whitespace.
+minLength: 1
+maxLength: 100000
+# Not only whitespace. U+0085 and U+FEFF are named because regex engines
+# disagree on whether \s includes them.
+pattern: '[^\s\u0085\ufeff]'
+examples:
+  - Reproduced on Android 15. ![Crash](/blobs/2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae.png)

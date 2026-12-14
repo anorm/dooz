@@ -1,0 +1,7 @@
+type: string
+description: |
+  Short uppercase identifier, used as the prefix of issue keys
+  (e.g. `DOOZ` in `DOOZ-42`). Unique and immutable.
+pattern: ^[A-Z][A-Z0-9]{1,9}$
+examples:
+  - DOOZ

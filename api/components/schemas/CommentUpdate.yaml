@@ -1,0 +1,8 @@
+type: object
+description: A change to a comment. Only the body can be changed.
+required:
+  - body
+properties:
+  body:
+    $ref: ./CommentBody.yaml
+additionalProperties: false

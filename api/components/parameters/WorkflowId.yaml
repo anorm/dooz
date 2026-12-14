@@ -1,0 +1,6 @@
+name: workflowId
+in: path
+required: true
+description: The workflow id.
+schema:
+  $ref: ../schemas/WorkflowId.yaml

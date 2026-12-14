@@ -1,0 +1,1260 @@
+openapi: 3.1.0
+info:
+  title: Dooz API
+  version: 0.1.0
+  description: |
+    REST API for the Dooz backend.
+
+    All clients, including Doozers, use this API. It contains no
+    agent-specific concepts.
+servers:
+  - url: http://localhost:8080
+    description: Local development
+tags:
+  - name: Projects
+    description: |
+      A project is a software project whose code lives in a single git
+      repository. All users can see all projects.
+  - name: Issues
+    description: |
+      An issue is a unit of work in a project, identified by a key such as
+      DOOZ-42. Its type decides its workflow and custom fields, and it moves
+      between the stages of that workflow along its transitions.
+  - name: Comments
+    description: |
+      A comment is a message on an issue, in Markdown. Comments are how
+      people and Doozers talk about an issue.
+  - name: Issue types
+    description: |
+      An issue type, such as Bug or Feature, classifies issues and decides
+      the workflow they follow. Issue types are global and read-only: they
+      are defined in YAML or JSON files on the server, one issue type per
+      file, and the file name is the issue type id.
+  - name: Blobs
+    description: |
+      Uploaded images and videos, for use in Markdown text such as an
+      issue's description. Upload a file, then put the returned URL in the
+      text.
+  - name: Workflows
+    description: |
+      A workflow describes the stages an issue goes through and the
+      transitions allowed between them. Workflows are global and read-only:
+      they are defined in YAML or JSON files on the server, one workflow per
+      file, and the file name is the workflow id.
+paths:
+  /projects:
+    get:
+      tags:
+        - Projects
+      summary: List projects
+      operationId: listProjects
+      responses:
+        '200':
+          description: All projects, ordered by key.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Project'
+    post:
+      tags:
+        - Projects
+      summary: Create a project
+      operationId: createProject
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectCreate'
+      responses:
+        '201':
+          description: The project was created.
+          headers:
+            Location:
+              description: URL of the new project.
+              schema:
+                type: string
+                format: uri-reference
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /projects/{projectKey}:
+    parameters:
+      - $ref: '#/components/parameters/ProjectKey'
+    get:
+      tags:
+        - Projects
+      summary: Get a project
+      operationId: getProject
+      responses:
+        '200':
+          description: The project.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags:
+        - Projects
+      summary: Update a project
+      description: |
+        Partially updates a project. Only the fields present in the request
+        body are changed. The key cannot be changed, since it is the prefix of
+        all issue keys in the project.
+      operationId: updateProject
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectUpdate'
+      responses:
+        '200':
+          description: The updated project.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /projects/{projectKey}/issues:
+    parameters:
+      - $ref: '#/components/parameters/ProjectKey'
+    get:
+      tags:
+        - Issues
+      summary: List the issues of a project
+      operationId: listIssues
+      responses:
+        '200':
+          description: All issues of the project, ordered by number.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Issue'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      tags:
+        - Issues
+      summary: Create an issue
+      operationId: createIssue
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IssueCreate'
+      responses:
+        '201':
+          description: The issue was created.
+          headers:
+            Location:
+              description: URL of the new issue.
+              schema:
+                type: string
+                format: uri-reference
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Issue'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /issues/{issueKey}:
+    parameters:
+      - $ref: '#/components/parameters/IssueKey'
+    get:
+      tags:
+        - Issues
+      summary: Get an issue
+      operationId: getIssue
+      responses:
+        '200':
+          description: The issue.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Issue'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags:
+        - Issues
+      summary: Update an issue
+      description: |
+        Partially updates an issue, including moving it to another stage. The
+        project and the issue type cannot be changed.
+      operationId: updateIssue
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IssueUpdate'
+      responses:
+        '200':
+          description: The updated issue.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Issue'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: There is no transition from the issue's current stage to the requested one.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+    delete:
+      tags:
+        - Issues
+      summary: Delete an issue
+      description: |
+        Deletes an issue for good. Its number is not reused: the next issue in
+        the project still gets a new number.
+      operationId: deleteIssue
+      responses:
+        '204':
+          description: The issue was deleted.
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /issues/{issueKey}/comments:
+    parameters:
+      - $ref: '#/components/parameters/IssueKey'
+    get:
+      tags:
+        - Comments
+      summary: List the comments on an issue
+      operationId: listComments
+      responses:
+        '200':
+          description: All comments on the issue, oldest first.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Comment'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      tags:
+        - Comments
+      summary: Comment on an issue
+      description: The author is whoever makes the request.
+      operationId: createComment
+      security:
+        - AuthorCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommentCreate'
+      responses:
+        '201':
+          description: The comment was added.
+          headers:
+            Location:
+              description: URL of the new comment.
+              schema:
+                type: string
+                format: uri-reference
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Comment'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /comments/{commentId}:
+    parameters:
+      - $ref: '#/components/parameters/CommentId'
+    get:
+      tags:
+        - Comments
+      summary: Get a comment
+      operationId: getComment
+      responses:
+        '200':
+          description: The comment.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Comment'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags:
+        - Comments
+      summary: Edit a comment
+      description: Changes the comment's body. The author can't be changed.
+      operationId: updateComment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommentUpdate'
+      responses:
+        '200':
+          description: The edited comment.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Comment'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+    delete:
+      tags:
+        - Comments
+      summary: Delete a comment
+      operationId: deleteComment
+      responses:
+        '204':
+          description: The comment was deleted.
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /issuetypes:
+    get:
+      tags:
+        - Issue types
+      summary: List issue types
+      operationId: listIssueTypes
+      responses:
+        '200':
+          description: All issue types, ordered by id.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/IssueType'
+  /issuetypes/{issueTypeId}:
+    parameters:
+      - $ref: '#/components/parameters/IssueTypeId'
+    get:
+      tags:
+        - Issue types
+      summary: Get an issue type
+      operationId: getIssueType
+      responses:
+        '200':
+          description: The issue type.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IssueType'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /workflows:
+    get:
+      tags:
+        - Workflows
+      summary: List workflows
+      operationId: listWorkflows
+      responses:
+        '200':
+          description: All workflows, ordered by id.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/WorkflowSummary'
+  /workflows/{workflowId}:
+    parameters:
+      - $ref: '#/components/parameters/WorkflowId'
+    get:
+      tags:
+        - Workflows
+      summary: Get a workflow
+      description: The workflow with its stages and transitions.
+      operationId: getWorkflow
+      responses:
+        '200':
+          description: The workflow.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Workflow'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /blobs:
+    post:
+      tags:
+        - Blobs
+      summary: Upload an image or video
+      description: |
+        Stores the request body as a file and returns its URL, to be used in
+        Markdown (an issue's description, for instance). The type is
+        determined from the content; the Content-Type header is ignored.
+        Accepted: JPEG, PNG, GIF, WebP, SVG, MP4 and WebM. Uploading the same
+        content again returns the same URL.
+      operationId: uploadBlob
+      requestBody:
+        required: true
+        content:
+          application/octet-stream:
+            schema:
+              type: string
+              contentMediaType: application/octet-stream
+      responses:
+        '201':
+          description: The file is stored.
+          headers:
+            Location:
+              description: The URL of the file, as in the body.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Blob'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+  /blobs/{blobName}:
+    parameters:
+      - $ref: '#/components/parameters/BlobName'
+    get:
+      tags:
+        - Blobs
+      summary: Get an uploaded file
+      description: |
+        Serves the file. Files never change, so they can be cached forever.
+        Range requests are supported, for video.
+      operationId: getBlob
+      responses:
+        '200':
+          description: The file.
+          content:
+            image/jpeg:
+              schema:
+                type: string
+                contentMediaType: image/jpeg
+            image/png:
+              schema:
+                type: string
+                contentMediaType: image/png
+            image/gif:
+              schema:
+                type: string
+                contentMediaType: image/gif
+            image/webp:
+              schema:
+                type: string
+                contentMediaType: image/webp
+            image/svg+xml:
+              schema:
+                type: string
+                contentMediaType: image/svg+xml
+            video/mp4:
+              schema:
+                type: string
+                contentMediaType: video/mp4
+            video/webm:
+              schema:
+                type: string
+                contentMediaType: video/webm
+        '404':
+          $ref: '#/components/responses/NotFound'
+components:
+  securitySchemes:
+    AuthorCookie:
+      type: apiKey
+      in: cookie
+      name: dooz_author
+      description: |
+        Who is making the request: a name, percent-encoded (e.g. `%C3%85se` for
+        Åse), 1–100 characters and not only whitespace. It is shown as the
+        author of the comments written with it. A placeholder until Dooz has
+        users: real authentication will replace this scheme, and requests and
+        responses stay the same.
+  schemas:
+    ProjectKey:
+      type: string
+      description: |
+        Short uppercase identifier, used as the prefix of issue keys
+        (e.g. `DOOZ` in `DOOZ-42`). Unique and immutable.
+      pattern: ^[A-Z][A-Z0-9]{1,9}$
+      examples:
+        - DOOZ
+    Repository:
+      type:
+        - string
+        - 'null'
+      description: URL of a git repository, or null for none.
+      minLength: 1
+      examples:
+        - https://github.com/example/dooz.git
+    Project:
+      type: object
+      description: A software project whose code lives in a git repository.
+      required:
+        - key
+        - name
+        - description
+        - repository
+      properties:
+        key:
+          $ref: '#/components/schemas/ProjectKey'
+        name:
+          type: string
+          description: Human-readable name.
+          minLength: 1
+          maxLength: 200
+          examples:
+            - Dooz
+        description:
+          type: string
+          description: Free text.
+          examples:
+            - Issue tracker for humans and Doozers.
+        repository:
+          $ref: '#/components/schemas/Repository'
+          description: URL of the git repository, or null if the project has none.
+    ProjectCreate:
+      type: object
+      required:
+        - key
+        - name
+      properties:
+        key:
+          $ref: '#/components/schemas/ProjectKey'
+        name:
+          type: string
+          description: Human-readable name.
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+          description: Free text.
+          default: ''
+        repository:
+          $ref: '#/components/schemas/Repository'
+          description: URL of the git repository. Optional.
+          default: null
+      additionalProperties: false
+    Problem:
+      type: object
+      description: Error details, as described in RFC 9457.
+      required:
+        - title
+        - status
+      properties:
+        type:
+          type: string
+          format: uri-reference
+          default: about:blank
+        title:
+          type: string
+          description: Short, human-readable summary of the problem type.
+        status:
+          type: integer
+          description: The HTTP status code.
+        detail:
+          type: string
+          description: Human-readable explanation of this occurrence.
+        instance:
+          type: string
+          format: uri-reference
+    FieldError:
+      type: object
+      description: A single validation error in a request.
+      required:
+        - pointer
+        - detail
+      properties:
+        pointer:
+          type: string
+          description: JSON Pointer to the invalid part of the request body.
+          examples:
+            - /key
+        detail:
+          type: string
+          examples:
+            - Must match ^[A-Z][A-Z0-9]{1,9}$
+    ValidationProblem:
+      allOf:
+        - $ref: '#/components/schemas/Problem'
+        - type: object
+          properties:
+            errors:
+              type: array
+              description: The individual validation errors.
+              items:
+                $ref: '#/components/schemas/FieldError'
+    ProjectUpdate:
+      type: object
+      description: |
+        Fields to change. Omitted fields are left unchanged. Only `repository`
+        may be null, which removes it.
+      properties:
+        name:
+          type: string
+          description: Human-readable name.
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+          description: Free text.
+        repository:
+          $ref: '#/components/schemas/Repository'
+          description: URL of the git repository. null removes it.
+      additionalProperties: false
+      minProperties: 1
+    IssueKey:
+      type: string
+      description: |
+        Identifies an issue: the project key and the issue's number in the
+        project, e.g. `DOOZ-42`. Unique and immutable.
+      pattern: ^[A-Z][A-Z0-9]{1,9}-[1-9][0-9]{0,9}$
+      examples:
+        - DOOZ-42
+    IssueTitle:
+      type: string
+      description: Short summary.
+      minLength: 1
+      maxLength: 500
+      examples:
+        - Board columns overflow on small screens
+    IssueTypeId:
+      type: string
+      description: |
+        Identifies an issue type: the name of the file that defines it, without the
+        extension (`bug.yaml` → `bug`).
+      pattern: ^[a-z0-9][a-z0-9_-]{0,63}$
+      examples:
+        - bug
+    StageId:
+      type: string
+      description: Identifies a stage within its workflow.
+      pattern: ^[a-z0-9][a-z0-9_-]{0,63}$
+      examples:
+        - in-progress
+    CustomFieldValues:
+      type: object
+      description: |
+        Values of custom fields, keyed by field id. A value is a string for a
+        `str` field, an integer for an `int` field, or null for no value.
+      propertyNames:
+        pattern: ^[a-z][a-z0-9_-]{0,63}$
+      additionalProperties:
+        type:
+          - string
+          - integer
+          - 'null'
+    Issue:
+      type: object
+      description: A unit of work in a project.
+      required:
+        - key
+        - project
+        - number
+        - title
+        - description
+        - type
+        - stage
+        - fields
+        - createdAt
+        - updatedAt
+      properties:
+        key:
+          $ref: '#/components/schemas/IssueKey'
+        project:
+          $ref: '#/components/schemas/ProjectKey'
+          description: The key of the project the issue belongs to.
+        number:
+          type: integer
+          description: The issue's number in its project, starting at 1.
+          minimum: 1
+          examples:
+            - 42
+        title:
+          $ref: '#/components/schemas/IssueTitle'
+        description:
+          type: string
+          description: |
+            Markdown (CommonMark). Images and videos are links to uploaded
+            blobs, e.g. `![Screenshot](/blobs/….png)`.
+        type:
+          $ref: '#/components/schemas/IssueTypeId'
+          description: The id of the issue type.
+        stage:
+          $ref: '#/components/schemas/StageId'
+          description: The id of the stage the issue is in, in the workflow of its type.
+        fields:
+          $ref: '#/components/schemas/CustomFieldValues'
+          description: |
+            The values of every custom field of the issue type, in the order of
+            the type's fields; null for no value. Hidden fields are included.
+        createdAt:
+          type: string
+          format: date-time
+          description: When the issue was created, in UTC.
+        updatedAt:
+          type: string
+          format: date-time
+          description: When the issue was last changed, in UTC.
+    IssueCreate:
+      type: object
+      description: |
+        A new issue. It starts in the first stage of its type's workflow. Custom
+        fields that are left out get their default; every required field must end
+        up with a value.
+      required:
+        - title
+        - type
+      properties:
+        title:
+          $ref: '#/components/schemas/IssueTitle'
+        description:
+          type: string
+          description: |
+            Markdown (CommonMark). Images and videos are links to uploaded
+            blobs, e.g. `![Screenshot](/blobs/….png)`.
+          default: ''
+        type:
+          $ref: '#/components/schemas/IssueTypeId'
+          description: The id of the issue type. Cannot be changed later.
+        fields:
+          $ref: '#/components/schemas/CustomFieldValues'
+          default: {}
+      additionalProperties: false
+    IssueUpdate:
+      type: object
+      description: |
+        Changes to an issue. Omitted properties are left unchanged. A new `stage`
+        must be reachable through a transition from the current stage. In
+        `fields`, only the fields listed are changed, and null removes a value
+        unless the field is required.
+      properties:
+        title:
+          $ref: '#/components/schemas/IssueTitle'
+        description:
+          type: string
+          description: |
+            Markdown (CommonMark). Images and videos are links to uploaded
+            blobs, e.g. `![Screenshot](/blobs/….png)`.
+        stage:
+          $ref: '#/components/schemas/StageId'
+          description: The id of the stage to move the issue to.
+        fields:
+          $ref: '#/components/schemas/CustomFieldValues'
+      additionalProperties: false
+      minProperties: 1
+    CommentAuthor:
+      type: string
+      description: |
+        Who wrote the comment: the name from the `dooz_author` cookie of the
+        request that created it. A placeholder until Dooz has users.
+      minLength: 1
+      maxLength: 100
+      pattern: "[^\\s\\u0085\uFEFF]"
+      examples:
+        - Ada
+    CommentBody:
+      type: string
+      description: |
+        Markdown (CommonMark). Images and videos are links to uploaded blobs,
+        e.g. `![Screenshot](/blobs/….png)`. Not only whitespace.
+      minLength: 1
+      maxLength: 100000
+      pattern: '[^\s\u0085\ufeff]'
+      examples:
+        - Reproduced on Android 15. ![Crash](/blobs/2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae.png)
+    Comment:
+      type: object
+      description: A message on an issue.
+      required:
+        - id
+        - issue
+        - author
+        - body
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: integer
+          description: Unique id of the comment.
+          minimum: 1
+          examples:
+            - 17
+        issue:
+          $ref: '#/components/schemas/IssueKey'
+          description: The key of the issue the comment is on.
+        author:
+          $ref: '#/components/schemas/CommentAuthor'
+        body:
+          $ref: '#/components/schemas/CommentBody'
+        createdAt:
+          type: string
+          format: date-time
+          description: When the comment was written, in UTC.
+        updatedAt:
+          type: string
+          format: date-time
+          description: |
+            When the body was last changed, in UTC. Equal to `createdAt` if the
+            comment has not been edited.
+    CommentCreate:
+      type: object
+      description: |
+        A new comment. Its author is whoever makes the request (see the
+        `dooz_author` cookie).
+      required:
+        - body
+      properties:
+        body:
+          $ref: '#/components/schemas/CommentBody'
+      additionalProperties: false
+    CommentUpdate:
+      type: object
+      description: A change to a comment. Only the body can be changed.
+      required:
+        - body
+      properties:
+        body:
+          $ref: '#/components/schemas/CommentBody'
+      additionalProperties: false
+    WorkflowId:
+      type: string
+      description: |
+        Identifies a workflow: the name of the file that defines it, without the
+        extension (`software.yaml` → `software`).
+      pattern: ^[a-z0-9][a-z0-9_-]{0,63}$
+      examples:
+        - software
+    CustomFieldId:
+      type: string
+      description: |
+        Identifies a custom field within its issue type: the key in the issue
+        type's `fields` map. Starts with a letter.
+      pattern: ^[a-z][a-z0-9_-]{0,63}$
+      examples:
+        - steps_to_reproduce
+    CustomFieldType:
+      type: string
+      description: |
+        The kind of value a custom field holds: `str` (text) or `int` (a whole
+        number).
+      enum:
+        - str
+        - int
+    CustomFieldValue:
+      type:
+        - string
+        - integer
+      description: |
+        A value of a custom field: a string for a `str` field, an integer for an
+        `int` field.
+      examples:
+        - Open the app and press Save.
+        - 3
+    CustomFieldDefinition:
+      type: object
+      description: A custom field, as written in an issue type file.
+      properties:
+        name:
+          type: string
+          description: |
+            Human-readable name. Without it, the name is made from the id:
+            `steps_to_reproduce` → `Steps to reproduce`.
+          minLength: 1
+          maxLength: 100
+          examples:
+            - Steps to reproduce
+        type:
+          $ref: '#/components/schemas/CustomFieldType'
+          default: str
+        required:
+          type: boolean
+          description: Whether every issue of the type must have a value for the field.
+          default: false
+        default:
+          description: |
+            The value a new issue gets when none is given. Must match the type.
+            Without it, or with null, a new issue has no value for the field.
+          oneOf:
+            - $ref: '#/components/schemas/CustomFieldValue'
+            - type: 'null'
+        hidden:
+          type: boolean
+          description: |
+            Whether the frontend leaves the field out of its issue views. A hidden
+            field is still in the API, and can be read and set through it.
+          default: false
+    IssueTypeDefinition:
+      type: object
+      description: |
+        The content of an issue type file. The workflow must exist.
+      required:
+        - name
+        - workflow
+      properties:
+        name:
+          type: string
+          description: Human-readable name.
+          minLength: 1
+          maxLength: 200
+          examples:
+            - Bug
+        description:
+          type: string
+          description: Free text.
+          default: ''
+        workflow:
+          $ref: '#/components/schemas/WorkflowId'
+          description: The id of the workflow that issues of this type follow.
+        fields:
+          type: object
+          description: |
+            The custom fields that issues of this type have, keyed by field id, in
+            the order they are shown.
+          default: {}
+          propertyNames:
+            $ref: '#/components/schemas/CustomFieldId'
+          additionalProperties:
+            $ref: '#/components/schemas/CustomFieldDefinition'
+    CustomField:
+      type: object
+      description: A custom field of an issue type.
+      required:
+        - name
+        - type
+        - required
+        - default
+        - hidden
+      properties:
+        name:
+          type: string
+          description: Human-readable name.
+          examples:
+            - Steps to reproduce
+        type:
+          $ref: '#/components/schemas/CustomFieldType'
+        required:
+          type: boolean
+          description: Whether every issue of the type must have a value for the field.
+        default:
+          description: |
+            The value a new issue gets when none is given, or null if it gets no
+            value.
+          oneOf:
+            - $ref: '#/components/schemas/CustomFieldValue'
+            - type: 'null'
+        hidden:
+          type: boolean
+          description: |
+            Whether the frontend leaves the field out of its issue views. A hidden
+            field is still in the API, and can be read and set through it.
+    IssueType:
+      description: An issue type.
+      allOf:
+        - type: object
+          required:
+            - id
+          properties:
+            id:
+              $ref: '#/components/schemas/IssueTypeId'
+        - $ref: '#/components/schemas/IssueTypeDefinition'
+        - type: object
+          required:
+            - description
+            - fields
+          properties:
+            description:
+              type: string
+            fields:
+              type: object
+              propertyNames:
+                $ref: '#/components/schemas/CustomFieldId'
+              additionalProperties:
+                $ref: '#/components/schemas/CustomField'
+    WorkflowSummary:
+      type: object
+      description: A workflow without its stages and transitions.
+      required:
+        - id
+        - name
+        - description
+      properties:
+        id:
+          $ref: '#/components/schemas/WorkflowId'
+        name:
+          type: string
+          description: Human-readable name.
+          examples:
+            - Software development
+        description:
+          type: string
+          description: Free text.
+    StageCategory:
+      type: string
+      description: |
+        What kind of stage it is: work not started (`todo`), work going on
+        (`in_progress`) or work finished (`done`).
+      enum:
+        - todo
+        - in_progress
+        - done
+    Stage:
+      type: object
+      description: A step in a workflow.
+      required:
+        - id
+        - name
+        - category
+      properties:
+        id:
+          $ref: '#/components/schemas/StageId'
+        name:
+          type: string
+          description: Human-readable name.
+          minLength: 1
+          maxLength: 100
+          examples:
+            - In progress
+        category:
+          $ref: '#/components/schemas/StageCategory'
+        properties:
+          type: object
+          description: |
+            Extra information about the stage, by property name, for clients
+            such as add-ons. Dooz stores the values and returns them as written,
+            without interpreting them. A value is a string or an integer.
+          default: {}
+          propertyNames:
+            pattern: ^[a-z][a-z0-9_-]{0,63}$
+          additionalProperties:
+            type:
+              - string
+              - integer
+          examples:
+            - prompt: Review the branch, focusing on security.
+    Transition:
+      type: object
+      description: An allowed move from one stage to another in the same workflow.
+      required:
+        - from
+        - to
+      properties:
+        from:
+          $ref: '#/components/schemas/StageId'
+        to:
+          $ref: '#/components/schemas/StageId'
+    WorkflowDefinition:
+      type: object
+      description: |
+        The content of a workflow file. Stage ids must be unique, and transitions
+        must connect two different stages of the workflow.
+      required:
+        - name
+        - stages
+      properties:
+        name:
+          type: string
+          description: Human-readable name.
+          minLength: 1
+          maxLength: 200
+          examples:
+            - Software development
+        description:
+          type: string
+          description: Free text.
+          default: ''
+        stages:
+          type: array
+          description: The stages, in the order they are shown, e.g. as board columns.
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/Stage'
+        transitions:
+          type: array
+          description: The allowed moves between stages.
+          default: []
+          items:
+            $ref: '#/components/schemas/Transition'
+    Workflow:
+      description: A workflow with its stages and transitions.
+      allOf:
+        - type: object
+          required:
+            - id
+          properties:
+            id:
+              $ref: '#/components/schemas/WorkflowId'
+        - $ref: '#/components/schemas/WorkflowDefinition'
+        - type: object
+          required:
+            - description
+            - transitions
+          properties:
+            description:
+              type: string
+            transitions:
+              type: array
+              items:
+                $ref: '#/components/schemas/Transition'
+    Blob:
+      type: object
+      description: An uploaded image or video file.
+      required:
+        - url
+        - contentType
+        - size
+      properties:
+        url:
+          type: string
+          description: |
+            Where the file is served, as a path relative to the API's base URL.
+            Put it as is in Markdown, e.g. `![Screenshot](/blobs/….png)`. The
+            file name is the SHA-256 of the content, so the same file always
+            gets the same URL.
+          pattern: ^/blobs/[0-9a-f]{64}\.(jpg|png|gif|webp|svg|mp4|webm)$
+          examples:
+            - /blobs/2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae.png
+        contentType:
+          type: string
+          description: The file's media type, determined from its content.
+          enum:
+            - image/jpeg
+            - image/png
+            - image/gif
+            - image/webp
+            - image/svg+xml
+            - video/mp4
+            - video/webm
+        size:
+          type: integer
+          description: Size in bytes.
+          minimum: 1
+  responses:
+    BadRequest:
+      description: The request body could not be parsed, e.g. it is not valid JSON.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Conflict:
+      description: The request conflicts with the current state, e.g. the project key is already in use.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    ValidationError:
+      description: The request body is invalid.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ValidationProblem'
+    NotFound:
+      description: The resource does not exist.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Unauthorized:
+      description: |
+        It is not known who is making the request: the `dooz_author` cookie is
+        missing or not a valid name.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    PayloadTooLarge:
+      description: The file is larger than the server allows.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    UnsupportedMediaType:
+      description: |
+        The file is not one of the accepted image or video types: JPEG, PNG, GIF,
+        WebP, SVG, MP4 or WebM.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+  parameters:
+    ProjectKey:
+      name: projectKey
+      in: path
+      required: true
+      description: The project key.
+      schema:
+        $ref: '#/components/schemas/ProjectKey'
+    IssueKey:
+      name: issueKey
+      in: path
+      required: true
+      description: The issue key.
+      schema:
+        $ref: '#/components/schemas/IssueKey'
+    CommentId:
+      name: commentId
+      in: path
+      required: true
+      description: The comment id.
+      schema:
+        type: integer
+        minimum: 1
+    IssueTypeId:
+      name: issueTypeId
+      in: path
+      required: true
+      description: The issue type id.
+      schema:
+        $ref: '#/components/schemas/IssueTypeId'
+    WorkflowId:
+      name: workflowId
+      in: path
+      required: true
+      description: The workflow id.
+      schema:
+        $ref: '#/components/schemas/WorkflowId'
+    BlobName:
+      name: blobName
+      in: path
+      required: true
+      description: The file name from the blob's URL.
+      schema:
+        type: string
+        pattern: ^[0-9a-f]{64}\.(jpg|png|gif|webp|svg|mp4|webm)$

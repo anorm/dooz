@@ -1,0 +1,5 @@
+description: The file is larger than the server allows.
+content:
+  application/problem+json:
+    schema:
+      $ref: ../schemas/Problem.yaml

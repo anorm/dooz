@@ -1,0 +1,8 @@
+type: string
+description: |
+  What kind of stage it is: work not started (`todo`), work going on
+  (`in_progress`) or work finished (`done`).
+enum:
+  - todo
+  - in_progress
+  - done

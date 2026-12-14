@@ -1,0 +1,7 @@
+name: commentId
+in: path
+required: true
+description: The comment id.
+schema:
+  type: integer
+  minimum: 1

@@ -1,0 +1,7 @@
+type:
+  - string
+  - 'null'
+description: URL of a git repository, or null for none.
+minLength: 1
+examples:
+  - https://github.com/example/dooz.git

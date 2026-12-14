@@ -1,0 +1,53 @@
+parameters:
+  - $ref: ../components/parameters/IssueKey.yaml
+get:
+  tags:
+    - Comments
+  summary: List the comments on an issue
+  operationId: listComments
+  responses:
+    '200':
+      description: All comments on the issue, oldest first.
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: ../components/schemas/Comment.yaml
+    '404':
+      $ref: ../components/responses/NotFound.yaml
+post:
+  tags:
+    - Comments
+  summary: Comment on an issue
+  description: The author is whoever makes the request.
+  operationId: createComment
+  security:
+    - AuthorCookie: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/CommentCreate.yaml
+  responses:
+    '201':
+      description: The comment was added.
+      headers:
+        Location:
+          description: URL of the new comment.
+          schema:
+            type: string
+            format: uri-reference
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Comment.yaml
+    '400':
+      $ref: ../components/responses/BadRequest.yaml
+    '401':
+      $ref: ../components/responses/Unauthorized.yaml
+    '404':
+      $ref: ../components/responses/NotFound.yaml
+    '422':
+      $ref: ../components/responses/ValidationError.yaml

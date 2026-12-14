@@ -1,0 +1,18 @@
+type: object
+description: |
+  Fields to change. Omitted fields are left unchanged. Only `repository`
+  may be null, which removes it.
+properties:
+  name:
+    type: string
+    description: Human-readable name.
+    minLength: 1
+    maxLength: 200
+  description:
+    type: string
+    description: Free text.
+  repository:
+    $ref: ./Repository.yaml
+    description: URL of the git repository. null removes it.
+additionalProperties: false
+minProperties: 1

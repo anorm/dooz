@@ -1,0 +1,5 @@
+description: The request body could not be parsed, e.g. it is not valid JSON.
+content:
+  application/problem+json:
+    schema:
+      $ref: ../schemas/Problem.yaml

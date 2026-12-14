@@ -1,0 +1,11 @@
+type: object
+description: |
+  Values of custom fields, keyed by field id. A value is a string for a
+  `str` field, an integer for an `int` field, or null for no value.
+propertyNames:
+  pattern: ^[a-z][a-z0-9_-]{0,63}$
+additionalProperties:
+  type:
+    - string
+    - integer
+    - 'null'

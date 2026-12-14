@@ -1,0 +1,21 @@
+description: A workflow with its stages and transitions.
+allOf:
+  - type: object
+    required:
+      - id
+    properties:
+      id:
+        $ref: ./WorkflowId.yaml
+  - $ref: ./WorkflowDefinition.yaml
+  # In a response, the optional fields of a definition are always present.
+  - type: object
+    required:
+      - description
+      - transitions
+    properties:
+      description:
+        type: string
+      transitions:
+        type: array
+        items:
+          $ref: ./Transition.yaml

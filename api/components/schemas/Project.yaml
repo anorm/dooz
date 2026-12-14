@@ -1,0 +1,25 @@
+type: object
+description: A software project whose code lives in a git repository.
+required:
+  - key
+  - name
+  - description
+  - repository
+properties:
+  key:
+    $ref: ./ProjectKey.yaml
+  name:
+    type: string
+    description: Human-readable name.
+    minLength: 1
+    maxLength: 200
+    examples:
+      - Dooz
+  description:
+    type: string
+    description: Free text.
+    examples:
+      - Issue tracker for humans and Doozers.
+  repository:
+    $ref: ./Repository.yaml
+    description: URL of the git repository, or null if the project has none.

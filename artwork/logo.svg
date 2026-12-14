@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 210 1128 810" role="img" aria-labelledby="title desc">
+  <title id="title">dooz</title>
+  <desc id="desc">A playful lowercase dooz wordmark with winking robot goggles and three connected AI agents.</desc>
+  <defs>
+    <linearGradient id="ink" x1="0" y1="0" x2="0.15" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#211a38"/><stop offset="1" stop-color="#171127"/>
+    </linearGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="0.35" y2="1">
+      <stop stop-color="#f0e6ff"/><stop offset="0.5" stop-color="#d6c5ff"/><stop offset="1" stop-color="#a18af9"/>
+    </linearGradient>
+    <linearGradient id="visor" x1="0" y1="0" x2="0.3" y2="1">
+      <stop stop-color="#19122d"/><stop offset="1" stop-color="#28204e"/>
+    </linearGradient>
+    <linearGradient id="antenna" x1="0" y1="0" x2="0.4" y2="1">
+      <stop stop-color="#9d78ff"/><stop offset="1" stop-color="#6741dc"/>
+    </linearGradient>
+    <linearGradient id="wire" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#8c78fa"/><stop offset="1" stop-color="#a497fc"/>
+    </linearGradient>
+    <linearGradient id="hub" x1="0" y1="0" x2="1" y2="0.8">
+      <stop stop-color="#a477ff"/><stop offset="1" stop-color="#6528ee"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="0.3" y2="1">
+      <stop stop-color="#fffaff"/><stop offset="0.55" stop-color="#f5edff"/><stop offset="1" stop-color="#ddd4ff"/>
+    </linearGradient>
+    <linearGradient id="blush" x1="0" y1="0" x2="0.5" y2="1">
+      <stop stop-color="#e7a6fa"/><stop offset="1" stop-color="#c86de7"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffda69"/><stop offset="1" stop-color="#ffb83e"/>
+    </linearGradient>
+    <g id="agent">
+      <path d="M0 -53V-99" stroke="#8661ed" stroke-width="17" stroke-linecap="round"/>
+      <circle cy="-100" r="19" fill="url(#antenna)"/>
+      <path d="M-98 4C-98-44-71-65 0-65S98-44 98 4V17C98 57 69 72 0 72S-98 57-98 17Z" fill="url(#shell)"/>
+      <path d="M-78 4C-78-32-57-44 0-44S78-32 78 4V16C78 43 58 52 0 52S-78 43-78 16Z" fill="url(#visor)" stroke="#8f6ded" stroke-width="2.5"/>
+      <path d="M-44 13Q-27-14-10 13M11 13Q28-14 45 13" fill="none" stroke="#fffaff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+  <!-- Orchestration links, placed behind the agent characters. -->
+  <g id="connections" fill="none" stroke="url(#wire)" stroke-width="18">
+    <path d="M405 503C413 569 460 581 512 585Q548 589 575 615"/>
+    <path d="M651 451V585" stroke="#9785fa"/>
+    <path d="M892 509C881 565 837 582 788 585Q748 590 719 615"/>
+    <path d="M488 440L506 430M525 421L541 415M759 413L775 420M794 429L811 439" stroke-width="14" stroke-linecap="round"/>
+  </g>
+  <g id="agents">
+    <use href="#agent" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#agent" transform="translate(409 479) rotate(-12) scale(.73)"/>
+    <use href="#agent" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#agent" transform="translate(651 396) scale(.97)"/>
+    <use href="#agent" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#agent" transform="translate(892 479) rotate(12) scale(.73)"/>
+  </g>
+  <g id="activity-spark" stroke="url(#spark)" stroke-width="20" stroke-linecap="round" fill="none">
+    <path d="M708 267L718 241M742 279L763 260M758 314L781 306"/>
+  </g>
+  <g id="command-hub">
+    <path d="M557 695C560 643 598 601 650 601C700 601 741 645 746 695Q651 739 557 695Z" fill="url(#hub)"/>
+    <g stroke="#fffaff" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M627 646L609 660L627 675M674 646L692 660L674 675M662 636L644 687"/>
+    </g>
+  </g>
+  <g id="wordmark">
+    <!-- Custom outlined letter d; no fonts or external assets required. -->
+    <path fill="url(#ink)" fill-rule="evenodd" d="M291 669C291 647 307 629 330 629C352 629 370 647 370 669V959C370 981 354 998 332 998C314 998 302 989 295 978C273 992 248 1001 220 1001C141 1001 80 941 80 861C80 780 141 717 221 717C248 717 271 726 291 743ZM221 785C180 785 148 817 148 859C148 902 180 933 221 933C263 933 295 902 295 859C295 817 263 785 221 785Z"/>
+    <!-- Continuous double-o silhouette, with a soft bridge between the eyes. -->
+    <path fill="url(#ink)" d="M526 707C580 707 618 735 644 775C649 784 655 784 662 775C689 735 731 707 777 707C861 707 928 772 928 855C928 938 861 1003 777 1003C724 1003 681 976 657 935C653 927 646 927 641 935C617 976 575 1003 526 1003C442 1003 375 938 375 855C375 772 442 707 526 707Z"/>
+    <path d="M604 850H701V873H604Z" fill="#ad96f6"/>
+    <circle cx="529" cy="853" r="90" fill="url(#lens)"/>
+    <circle cx="776" cy="853" r="90" fill="url(#lens)"/>
+    <!-- Winking left eye and open right eye. -->
+    <path d="M506 858Q542 805 578 855" stroke="url(#ink)" stroke-width="27" fill="none" stroke-linecap="round"/>
+    <rect x="751" y="805" width="51" height="89" rx="25.5" fill="url(#ink)"/>
+    <circle cx="773" cy="824" r="11.5" fill="#fffaff"/>
+    <g stroke="url(#blush)" stroke-width="17" stroke-linecap="round" fill="none">
+      <path d="M408 823L423 835M400 868L419 865M881 836L895 824M884 861L902 866"/>
+    </g>
+    <!-- Rounded custom z. -->
+    <path d="M963 718H1122C1145 718 1158 733 1158 753C1158 765 1154 775 1145 785L1030 914H1127C1151 914 1168 932 1168 955C1168 978 1151 996 1127 996H963C940 996 923 979 923 956C923 945 927 934 936 924L1051 800H963C940 800 922 783 922 759C922 736 940 718 963 718Z" fill="url(#ink)"/>
+  </g>
+</svg>

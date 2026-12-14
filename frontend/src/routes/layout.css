@@ -1,0 +1,160 @@
+/* The visual design from docs/docs/visual-design.md as Tailwind theme tokens. */
+@import 'tailwindcss';
+
+@import '@fontsource/fredoka/latin-600.css';
+@import '@fontsource/fredoka/latin-700.css';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
+@theme {
+	/* Only the palette from the visual design: no Tailwind default colours. */
+	--color-*: initial;
+	--color-white: #ffffff;
+
+	/* Primary: Violet. violet-600 is the primary colour. */
+	--color-violet-50: #f6f2ff;
+	--color-violet-100: #eee6fe;
+	--color-violet-200: #ded0fd;
+	--color-violet-300: #c4aefc;
+	--color-violet-400: #a385fa;
+	--color-violet-500: #8b60f8;
+	--color-violet-600: #7244ef;
+	--color-violet-700: #5e30d9;
+	--color-violet-800: #4c27af;
+	--color-violet-900: #3d2287;
+	--color-violet-950: #26154f;
+
+	/* Neutral: Ink. */
+	--color-ink-50: #f8f7fb;
+	--color-ink-100: #f0eef5;
+	--color-ink-200: #e2deeb;
+	--color-ink-300: #c9c3d7;
+	--color-ink-400: #a39bb6;
+	--color-ink-500: #746b8a;
+	--color-ink-600: #5f5675;
+	--color-ink-700: #463f5b;
+	--color-ink-800: #322b45;
+	--color-ink-900: #251e38;
+	--color-ink-950: #1c1430;
+
+	/* Accents, for small things only. The -ink/-tint pairs carry text. */
+	--color-spark: #fdc656;
+	--color-spark-ink: #7a5200;
+	--color-spark-tint: #fff3d6;
+	--color-blush: #e58bf8;
+	--color-blush-ink: #9b2fb5;
+	--color-blush-tint: #fbeafe;
+	--color-periwinkle: #9a8dfc;
+	--color-night: #27275c;
+
+	/* Not in the visual design yet: error messages need a colour. */
+	--color-error: #b42318;
+
+	--font-display: 'Fredoka', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+	/* Type scale. */
+	--text-display: 1.875rem;
+	--text-display--line-height: 2.25rem;
+	--text-title: 1.25rem;
+	--text-title--line-height: 1.75rem;
+	--text-heading: 1.125rem;
+	--text-heading--line-height: 1.625rem;
+	--text-body: 0.875rem;
+	--text-body--line-height: 1.375rem;
+	--text-small: 0.75rem;
+	--text-small--line-height: 1rem;
+}
+
+@layer base {
+	body {
+		@apply bg-ink-50 font-sans text-body text-ink-950;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-violet-600);
+		outline-offset: 2px;
+	}
+}
+
+@layer components {
+	/* Page title: Fredoka, per the type scale. */
+	.page-title {
+		@apply font-display text-display font-semibold text-ink-950;
+	}
+
+	.btn-primary {
+		@apply rounded-lg bg-violet-600 px-4 py-2 text-body font-semibold text-white hover:bg-violet-700 disabled:opacity-50;
+	}
+
+	/* For actions that destroy something, such as deleting. */
+	.btn-danger {
+		@apply rounded-lg bg-error px-4 py-2 text-body font-semibold text-white hover:brightness-90 disabled:opacity-50;
+	}
+
+	.btn-secondary {
+		@apply rounded-lg border border-ink-300 bg-white px-4 py-2 text-body font-semibold text-ink-950 hover:bg-ink-50;
+	}
+}
+
+/* Markdown text (the Markdown component). */
+@layer components {
+	.markdown {
+		overflow-wrap: anywhere;
+
+		& > * + * {
+			@apply mt-3;
+		}
+		& h1,
+		& h2,
+		& h3,
+		& h4 {
+			@apply mt-5 font-bold first:mt-0;
+		}
+		& h1 {
+			@apply text-title;
+		}
+		& h2 {
+			@apply text-heading;
+		}
+		& a {
+			@apply text-violet-700 underline hover:text-violet-900;
+		}
+		& ul {
+			@apply list-disc pl-5;
+		}
+		& ol {
+			@apply list-decimal pl-5;
+		}
+		& li + li {
+			@apply mt-1;
+		}
+		& blockquote {
+			@apply border-l-4 border-ink-200 pl-3 text-ink-600;
+		}
+		& code {
+			@apply rounded bg-ink-100 px-1 py-0.5 font-mono text-small;
+		}
+		& pre {
+			@apply overflow-x-auto rounded-lg bg-ink-50 p-3;
+		}
+		& pre code {
+			@apply bg-transparent p-0;
+		}
+		& hr {
+			@apply border-ink-200;
+		}
+		& table {
+			@apply border-collapse;
+		}
+		& th,
+		& td {
+			@apply border border-ink-200 px-2 py-1 text-left;
+		}
+		& img,
+		& video {
+			@apply inline-block max-h-[32rem] max-w-full rounded-lg border border-ink-200;
+		}
+	}
+}

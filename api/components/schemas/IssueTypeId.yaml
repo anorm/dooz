@@ -1,0 +1,7 @@
+type: string
+description: |
+  Identifies an issue type: the name of the file that defines it, without the
+  extension (`bug.yaml` → `bug`).
+pattern: ^[a-z0-9][a-z0-9_-]{0,63}$
+examples:
+  - bug
